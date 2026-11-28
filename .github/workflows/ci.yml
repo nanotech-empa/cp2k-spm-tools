@@ -62,7 +62,11 @@ jobs:
       - name: Install package with dev extra
         run: |
           python -m pip install --upgrade pip
-          pip install -e ".[dev]"
+          pip install ".[dev]"
+
+      - name: Check the installed overlap viewer module outside the checkout
+        working-directory: ${{ runner.temp }}
+        run: python -I -c 'from cp2k_spm_tools.postprocess.overlap import load_overlap_npz'
 
       - name: Run tests
         run: |
